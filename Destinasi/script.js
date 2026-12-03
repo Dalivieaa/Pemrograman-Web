@@ -1,9 +1,9 @@
 const wisata = [
-  { nama: "Pantai Senggigi", foto: "senggigi.jpg", harga: 10000 },
-  { nama: "Gunung Rinjani", foto: "rinjani.jpg", harga: 150000 },
-  { nama: "Gili Trawangan", foto: "gili.jpg", harga: 25000 },
-  { nama: "Pantai Kuta Mandalika", foto: "kuta.jpg", harga: 10000 },
-  { nama: "Desa Sade", foto: "sade.jpg", harga: 20000 }
+  { nama: "Pantai Senggigi", foto: "senggigi.jpg.jpeg", harga: 150000 },
+  { nama: "Gunung Rinjani", foto: "rinjani.jpg.jpeg", harga: 200000 },
+  { nama: "Gili Trawangan", foto: "gili.jpg.jpeg", harga: 175000 },
+  { nama: "Pantai Kuta Mandalika", foto: "kuta.jpg.jpeg", harga: 100000 },
+  { nama: "Desa Sade", foto: "sade.jpg.jpeg", harga: 20000 }
 ];
 const $ = id => document.getElementById(id);
 const rp = n => "Rp " + n.toLocaleString("id-ID");
@@ -38,22 +38,25 @@ if ($("grid")) {
   };
 }
 
-// ===== Halaman hasil (hasil.html) =====
 if ($("hasil")) {
   const d = new URLSearchParams(location.search);
   if (!d.get("nama")) {
-    $("hasil").textContent = "Belum ada pesanan. Silakan isi formulir di halaman Destinasi.";
+    $("hasil").innerHTML = "<p>Belum ada pesanan. Silakan isi formulir di halaman Destinasi.</p>";
   } else {
     const baris = [
       ["Nama", d.get("nama")], ["Telepon", d.get("telp")], ["Destinasi", wisata[d.get("tujuan")].nama],
       ["Tanggal", d.get("tanggal")], ["Pengunjung", d.get("dewasa") + " dewasa, " + d.get("anak") + " anak"],
       ["Total Bayar", rp(+d.get("total"))]
     ];
-    $("hasil").innerHTML = "<h3>Pesanan Berhasil!</h3>";
+    
+   
+    let htmlHasil = '<div class="kotak"><h3>Pesanan Berhasil!</h3>';
     baris.forEach(([k, v]) => {
-      const p = document.createElement("p");
-      p.textContent = k + ": " + v;
-      $("hasil").appendChild(p);
+      htmlHasil += `<p>${k}: ${v}</p>`;
     });
+    htmlHasil += '</div>';
+
+
+    document.querySelector("main").innerHTML = htmlHasil;
   }
 }
