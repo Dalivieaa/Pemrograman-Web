@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html>
-<head>
-  <meta charset="UTF-8">
-  <title>Terima Kasih - Lombok Paradise</title>
-  <link rel="stylesheet" href="formulir.css">
-</head>
+<head><title>Terima Kasih</title><link rel="stylesheet" href="formulir.css"></head>
 <body>
-  <div class="box terima">
-    <h2>Terima Kasih!</h2>
-    <p>Terima kasih telah memberikan ulasan.</p>
-    <a href="index.html">Kembali ke Beranda</a>
-  </div>
-</body>
-</html>
+<nav><img src="logo.png"><a href="index.html">BERANDA</a> <a href="#">DESTINASI</a> <a href="formulir.html">ULASAN</a></nav>
+<div class="box"><h2>Terima Kasih!</h2><p>Berikut data ulasan kamu:</p>
+<p>Nama: <span id="nama"></span></p><p>Email: <span id="email"></span></p><p>No HP: <span id="hp"></span></p><p>Rating: <span id="rating"></span></p><p>Ulasan: <span id="ulasan"></span></p>
+<a href="index.html">Kembali ke Beranda</a></div>
+<script>var d = new URLSearchParams(location.search); ["nama","email","hp","rating","ulasan"].forEach(function(k){ document.getElementById(k).textContent = d.get(k); });</script></body></html>
